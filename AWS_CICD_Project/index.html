@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A simple website built and deployed with AWS CodePipeline."
+    />
+    <title>Cloud Starter | AWS CI/CD</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Cloud Starter home">
+        <span class="brand-icon" aria-hidden="true">&lt;/&gt;</span>
+        <span>cloud<span class="accent">starter</span></span>
+      </a>
+      <a class="nav-link" href="#how-it-works">How it works</a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="status-dot"></span> A FIRST AWS DEPLOYMENT</p>
+          <h1>Write code.<br /><span>Ship with confidence.</span></h1>
+          <p class="intro">
+            This small static website is a hands-on introduction to continuous
+            integration and delivery with AWS CodePipeline, CodeBuild, and S3.
+          </p>
+          <a class="button" href="#how-it-works">Explore the pipeline <span aria-hidden="true">&rarr;</span></a>
+        </div>
+
+        <div class="pipeline-card" aria-label="Deployment pipeline stages">
+          <p class="card-label">YOUR DEPLOYMENT PIPELINE</p>
+          <ol class="pipeline">
+            <li><span class="stage-icon">&lt;&gt;</span><span><strong>GitHub</strong><small>Push your changes</small></span><span class="stage-status">SOURCE</span></li>
+            <li><span class="stage-icon build-icon">B</span><span><strong>CodeBuild</strong><small>Check and package files</small></span><span class="stage-status">BUILD</span></li>
+            <li><span class="stage-icon deploy-icon">S3</span><span><strong>Amazon S3</strong><small>Publish your website</small></span><span class="stage-status">DEPLOY</span></li>
+          </ol>
+          <div class="pipeline-result"><span aria-hidden="true">&#10003;</span> Ready for your first build</div>
+        </div>
+        <div class="decoration decoration-one" aria-hidden="true"></div>
+        <div class="decoration decoration-two" aria-hidden="true"></div>
+      </section>
+
+      <section class="details" id="how-it-works">
+        <div class="section-heading">
+          <p class="eyebrow">THREE AWS SERVICES, ONE SIMPLE FLOW</p>
+          <h2>From a code change to a live site.</h2>
+          <p>Each service handles one step so you can focus on learning the workflow.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card">
+            <span class="service-number">01</span>
+            <div class="service-icon github-icon" aria-hidden="true">&lt;/&gt;</div>
+            <h3>Store your source</h3>
+            <p>Keep the website in a GitHub repository. A push to your chosen branch starts the pipeline.</p>
+            <span class="service-tag">GITHUB SOURCE</span>
+          </article>
+          <article class="service-card">
+            <span class="service-number">02</span>
+            <div class="service-icon codebuild-icon" aria-hidden="true">B</div>
+            <h3>Build and validate</h3>
+            <p>CodeBuild follows <code>buildspec.yml</code>, checks the files, and packages the website as an artifact.</p>
+            <span class="service-tag">AWS CODEBUILD</span>
+          </article>
+          <article class="service-card">
+            <span class="service-number">03</span>
+            <div class="service-icon s3-icon" aria-hidden="true">S3</div>
+            <h3>Deploy to the web</h3>
+            <p>CodePipeline sends the build artifact to an S3 bucket configured for static website hosting.</p>
+            <span class="service-tag">AMAZON S3</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="next-step">
+        <div>
+          <p class="eyebrow">YOUR NEXT STEP</p>
+          <h2>Make a change. Push it. Watch the pipeline.</h2>
+          <p>Use the README to connect GitHub, CodeBuild, CodePipeline, and your S3 website bucket.</p>
+        </div>
+        <button class="tip-button" id="tip-button" type="button" aria-expanded="false" aria-controls="tip-message">
+          Show a tip
+        </button>
+        <p class="tip-message" id="tip-message" hidden>Start by changing this heading, then commit and push to the source branch you selected in CodePipeline.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="#"><span class="brand-icon" aria-hidden="true">&lt;/&gt;</span><span>cloud<span class="accent">starter</span></span></a>
+      <p>Built for learning AWS CI/CD. <span id="current-year"></span></p>
+      <a class="footer-link" href="#how-it-works">Back to top &uarr;</a>
+    </footer>
+  </body>
+</html>

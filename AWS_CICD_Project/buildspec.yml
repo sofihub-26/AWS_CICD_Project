@@ -1,0 +1,31 @@
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      nodejs: 20
+    commands:
+      - echo "Using Node.js $(node --version)"
+
+  pre_build:
+    commands:
+      - echo "Checking required website files"
+      - test -s index.html
+      - test -s style.css
+      - test -s script.js
+
+  build:
+    commands:
+      - echo "Checking JavaScript syntax"
+      - node --check script.js
+      - mkdir -p dist
+      - cp index.html style.css script.js dist/
+
+  post_build:
+    commands:
+      - echo "Website files are ready to publish"
+
+artifacts:
+  base-directory: dist
+  files:
+    - "**/*"
